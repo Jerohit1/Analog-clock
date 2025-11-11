@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    color: #fff;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #212121;
+}
+
+.container {
+    position: relative;
+}
+
+.clock {
+    position: relative;
+    height: 300px;
+    width: 300px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock span {
+    position: absolute;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    
+}
+
+.clock b {
+    font-size: 20px;
+}
+
+.clock span:nth-child(1)  { transform: rotate(270deg) translate(130px) rotate(-270deg); } /* 12 */
+.clock span:nth-child(2)  { transform: rotate(300deg) translate(130px) rotate(-300deg); } /* 11 */
+.clock span:nth-child(3)  { transform: rotate(330deg) translate(130px) rotate(-330deg); } /* 10 */
+.clock span:nth-child(4)  { transform: rotate(0deg)   translate(130px) rotate(0deg); }    /* 9 */
+.clock span:nth-child(5)  { transform: rotate(30deg)  translate(130px) rotate(-30deg); }  /* 8 */
+.clock span:nth-child(6)  { transform: rotate(60deg)  translate(130px) rotate(-60deg); }  /* 7 */
+.clock span:nth-child(7)  { transform: rotate(90deg)  translate(130px) rotate(-90deg); }  /* 6 */
+.clock span:nth-child(8)  { transform: rotate(120deg) translate(130px) rotate(-120deg); } /* 5 */
+.clock span:nth-child(9)  { transform: rotate(150deg) translate(130px) rotate(-150deg); } /* 4 */
+.clock span:nth-child(10) { transform: rotate(180deg) translate(130px) rotate(-180deg); } /* 3 */
+.clock span:nth-child(11) { transform: rotate(210deg) translate(130px) rotate(-210deg); } /* 2 */
+.clock span:nth-child(12) { transform: rotate(240deg) translate(130px) rotate(-240deg); } /* 1 */
+
+
+.clock::before {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    background-color: #fff;
+    transform: translate(-50%, -50%);
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg); /* Pointing straight up (12 o'clock) */
+  transform-origin: bottom;
+  width: 4px;
+  border-radius: 2px;
+  transition: transform 0.00001s ease-in-out;
+
+}
+
+/* Hour hand */
+.hand.hour {
+  height: 60px;
+  background: #ffd700; /* gold */
+  z-index: 7;
+}
+
+/* Minute hand */
+.hand.minute {
+  height: 90px;
+  background: #00bfff; /* sky blue */
+  z-index: 8;
+}
+
+/* Second hand */
+.hand.second {
+  height: 110px;
+  background: #ff4500; /* orange red */
+  z-index: 9;
+}
